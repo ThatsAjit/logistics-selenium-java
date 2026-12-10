@@ -37,6 +37,33 @@ public class FlightsPage extends BasePage {
                 .toList();
     }
 
+    /** The Price column without its currency sign, e.g. "472.56", one entry per flight. */
+    public List<String> fares() {
+        return driver.findElements(ROWS).stream()
+                .map(r -> r.findElements(By.tagName("td")))
+                .map(cells -> cells.get(cells.size() - 1).getText().trim().replace("$", ""))
+                .toList();
+    }
+
+    /** 1-based index of the flight with the lowest fare. */
+    public int cheapestFlightIndex() {
+        List<String> fares = fares();
+        int best = 0;
+        for (int i = 1; i < fares.size(); i++) {
+            if (new java.math.BigDecimal(fares.get(i)).compareTo(new java.math.BigDecimal(fares.get(best))) < 0) {
+                best = i;
+            }
+        }
+        return best + 1;
+    }
+
+    /** The "Travel The World" brand link in the navbar returns to the search page. */
+    public HomePage goHome() {
+        click(By.cssSelector("a.brand[href='index.php']"));
+        waitForVisible(By.name("fromPort"));
+        return new HomePage(driver);
+    }
+
     /** 1-based row index. */
     public PurchasePage chooseFlight(int index) {
         click(By.cssSelector("table tbody tr:nth-child(" + index + ") input[type='submit']"));

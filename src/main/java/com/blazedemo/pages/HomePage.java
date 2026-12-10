@@ -36,6 +36,13 @@ public class HomePage extends BasePage {
         return new Select(waitForVisible(select)).getOptions().stream().map(o -> o.getText().trim()).toList();
     }
 
+    /** The "destination of the week" link under the search form opens the vacation page; returns its title. */
+    public String openDestinationOfTheWeek() {
+        click(By.cssSelector("a[href='vacation.html']"));
+        waitUntil(d -> d.getTitle() != null && d.getTitle().toLowerCase().contains("vacation"));
+        return driver.getTitle().trim();
+    }
+
     public FlightsPage findFlights(String from, String to) {
         new Select(waitForVisible(FROM)).selectByVisibleText(from);
         new Select(waitForVisible(TO)).selectByVisibleText(to);
