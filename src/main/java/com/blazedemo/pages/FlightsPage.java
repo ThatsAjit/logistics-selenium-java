@@ -11,6 +11,7 @@ public class FlightsPage extends BasePage {
 
     private static final By HEADING = By.tagName("h3");
     private static final By ROWS = By.cssSelector("table tbody tr");
+    private static final By HEADERS = By.cssSelector("table th");
 
     public FlightsPage(WebDriver driver) {
         super(driver);
@@ -35,6 +36,16 @@ public class FlightsPage extends BasePage {
         return driver.findElements(ROWS).stream()
                 .map(r -> r.findElements(By.tagName("td")).stream().skip(1).map(WebElement::getText).map(String::trim).toList())
                 .toList();
+    }
+
+    /** The column headers of the results table; Departs and Arrives carry the searched cities. */
+    public List<String> columnHeaders() {
+        return driver.findElements(HEADERS).stream().map(WebElement::getText).map(String::trim).toList();
+    }
+
+    /** The Airline column, one entry per flight. */
+    public List<String> airlines() {
+        return flights().stream().map(f -> f.get(1)).toList();
     }
 
     /** The Price column without its currency sign, e.g. "472.56", one entry per flight. */

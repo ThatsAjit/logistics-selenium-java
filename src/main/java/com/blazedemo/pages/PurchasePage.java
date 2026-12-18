@@ -76,6 +76,25 @@ public class PurchasePage extends BasePage {
         return this;
     }
 
+    /** The current value of a text field, by the same keys as fill(); the demo pre-fills month and year. */
+    public String fieldValue(String key) {
+        return waitForVisible(By.id(fieldId(key))).getDomProperty("value").trim();
+    }
+
+    /** The placeholder hint of a text field, by the same keys as fill(). */
+    public String placeholder(String key) {
+        String hint = waitForVisible(By.id(fieldId(key))).getDomAttribute("placeholder");
+        return hint == null ? "" : hint.trim();
+    }
+
+    private static String fieldId(String key) {
+        String id = FIELD_IDS.get(key);
+        if (id == null) {
+            throw new IllegalArgumentException("Unknown purchase form field: " + key);
+        }
+        return id;
+    }
+
     public PurchasePage setRememberMe(boolean ticked) {
         WebElement box = waitForVisible(REMEMBER_ME);
         if (box.isSelected() != ticked) {
